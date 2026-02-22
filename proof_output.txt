@@ -1,0 +1,35 @@
+
+====================================================================================================================================================================================
+                                                                MATHEMATICAL ANALYSIS: Consecutive Squares in Window                                                                
+====================================================================================================================================================================================
+
+ i   |   i▓   |  (i+1)▓  |  Gap   |  Avg if identical  |      Possible Square+0.5?      |                                     Analysis                                    
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 1   |   1    |    4     |   3    |        2.50        |             [1.5]              |                              Possible if avg = 1.5                              
+ 2   |   4    |    9     |   5    |        6.50        |             [4.5]              |                              Possible if avg = 4.5                              
+ 3   |   9    |    16    |   7    |       12.50        |             [9.5]              |                              Possible if avg = 9.5                              
+ 4   |   16   |    25    |   9    |       20.50        |             [16.5]             |                              Possible if avg = 16.5                             
+ 5   |   25   |    36    |   11   |       30.50        |             [25.5]             |                              Possible if avg = 25.5                             
+ 6   |   36   |    49    |   13   |       42.50        |             [36.5]             |                              Possible if avg = 36.5                             
+ 7   |   49   |    64    |   15   |       56.50        |             [49.5]             |                              Possible if avg = 49.5                             
+ 8   |   64   |    81    |   17   |       72.50        |             [64.5]             |                              Possible if avg = 64.5                             
+ 9   |   81   |   100    |   19   |       90.50        |             [81.5]             |                              Possible if avg = 81.5                             
+====================================================================================================================================================================================
+
+
+================================================================================================================================================================
+                                                                       THEORETICAL PROOF                                                                        
+================================================================================================================================================================
+
+THEOREM: If consecutive integers window contains i▓ and (i+1)▓, 
+Traceback (most recent call last):
+  File "C:\window_Sum\multiple_squares_impossibility_proof.py", line 284, in <module>
+    proof_multiple_squares_incompatible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\window_Sum\multiple_squares_impossibility_proof.py", line 133, in proof_multiple_squares_incompatible
+    print("         THEN average \u2260 X▓ + 0.5 for ANY integer X.")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shaim\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2260' in position 22: character maps to <undefined>

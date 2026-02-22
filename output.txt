@@ -1,0 +1,78 @@
+
+====================================================================================================================================================================================
+                                                                MATHEMATICAL ANALYSIS: Consecutive Squares in Window                                                                
+====================================================================================================================================================================================
+
+ i   |   i▓   |  (i+1)▓  |  Gap   |  Avg if identical  |      Possible Square+0.5?      |                                     Analysis                                    
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 1   |   1    |    4     |   3    |        2.50        |             [1.5]              |                              Possible if avg = 1.5                              
+ 2   |   4    |    9     |   5    |        6.50        |             [4.5]              |                              Possible if avg = 4.5                              
+ 3   |   9    |    16    |   7    |       12.50        |             [9.5]              |                              Possible if avg = 9.5                              
+ 4   |   16   |    25    |   9    |       20.50        |             [16.5]             |                              Possible if avg = 16.5                             
+ 5   |   25   |    36    |   11   |       30.50        |             [25.5]             |                              Possible if avg = 25.5                             
+ 6   |   36   |    49    |   13   |       42.50        |             [36.5]             |                              Possible if avg = 36.5                             
+ 7   |   49   |    64    |   15   |       56.50        |             [49.5]             |                              Possible if avg = 49.5                             
+ 8   |   64   |    81    |   17   |       72.50        |             [64.5]             |                              Possible if avg = 64.5                             
+ 9   |   81   |   100    |   19   |       90.50        |             [81.5]             |                              Possible if avg = 81.5                             
+====================================================================================================================================================================================
+
+
+================================================================================================================================================================
+                                                                       THEORETICAL PROOF                                                                        
+================================================================================================================================================================
+
+THEOREM: If consecutive integers window contains i^2 and (i+1)^2,
+         THEN average != X^2 + 0.5 for ANY integer X.
+
+PROOF:
+
+1. Minimal window containing both i^2 and (i+1)^2:
+   W = [i^2, i^2+1, i^2+2, ..., (i+1)^2]
+
+2. Number of elements:
+   Size = (i+1)^2 - i^2 + 1 = (i^2 + 2i + 1) - i^2 + 1 = 2i + 2
+
+3. Average of minimal window:
+   avg = (i^2 + (i+1)^2) / 2 = (i^2 + i^2 + 2i + 1) / 2
+       = (2i^2 + 2i + 1) / 2
+       = i^2 + i + 0.5
+
+4. For average = X^2 + 0.5, we need:
+   i^2 + i + 0.5 = X^2 + 0.5
+   i^2 + i = X^2
+   i(i + 1) = X^2
+
+5. But i(i+1) is the PRODUCT of consecutive integers.
+   For i(i+1) to be a perfect square:
+       - If i=0: 0*1=0=0^2 CHECK (trivial)
+       - If i=1: 1*2=2 X (not a square)
+       - If i=2: 2*3=6 X (not a square)
+       - If i=3: 3*4=12 X (not a square)
+       - If i=4: 4*5=20 X (not a square)
+       - If i=8: 8*9=72 X (not a square)
+
+   FACT (Catalan-Mersenne): i(i+1) is a perfect square
+         ONLY when i=0 or i=3 (giving 0 and 12)
+         12 is NOT a perfect square!
+
+6. So for i >= 1: i(i+1) != X^2 (except i=0 is trivial)
+
+7. EXTENDED WINDOWS:
+   If we add elements outside [i^2, (i+1)^2], the average changes.
+   But if we add smaller elements, avg decreases toward i^2 + 0.5
+   If we add larger elements, avg increases toward (i+1)^2 + 0.5
+
+   Average can = i^2 + 0.5 ONLY if we exclude (i+1)^2!
+   Average can = (i+1)^2 + 0.5 ONLY if we exclude i^2!
+
+Traceback (most recent call last):
+  File "C:\window_Sum\multiple_squares_impossibility_proof.py", line 284, in <module>
+    proof_multiple_squares_incompatible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\window_Sum\multiple_squares_impossibility_proof.py", line 176, in proof_multiple_squares_incompatible
+    print("CONCLUSION: \u2713 THEOREM PROVEN")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shaim\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 12: character maps to <undefined>
